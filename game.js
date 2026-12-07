@@ -7,6 +7,7 @@ import {
   freshKitchen,
 } from "./engine.js";
 import { drawScene, zones } from "./scene.js";
+import { findDropTarget } from "./interaction.js";
 const $ = (id) => document.getElementById(id);
 const canvas = $("scene");
 const ctx = canvas.getContext("2d");
@@ -195,7 +196,7 @@ canvas.addEventListener("pointerup", (event) => {
   const held = drag;
   drag = null;
   if (blocked()) return;
-  const target = hit(point(event));
+  const target = findDropTarget(point(event), held, zones);
   if (target) drop(held, target.id);
   else
     message(

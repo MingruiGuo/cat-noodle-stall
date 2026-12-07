@@ -1,4 +1,5 @@
 import { doneness } from "./engine.js";
+import { findDropTarget } from "./interaction.js";
 // 交互区域和绘图共用同一套摊位坐标，缩放后仍能准确接住手指。
 export const zones = [
   {
@@ -630,15 +631,8 @@ export function drawScene(ctx, s) {
     c.strokeRect(z.x, z.y, z.w, z.h);
   }
   if (drag) {
-    const target = zones.find(
-      (z) =>
-        drag.x >= z.x &&
-        drag.x <= z.x + z.w &&
-        drag.y >= z.y &&
-        drag.y <= z.y + z.h &&
-        z.id !== drag.source,
-    );
-    if (target) {
+    const target = findDropTarget(drag, drag, zones);
+    if (target && target.id !== drag.source) {
       c.strokeStyle = "#f8d58d";
       c.lineWidth = 3;
       c.strokeRect(target.x, target.y, target.w, target.h);

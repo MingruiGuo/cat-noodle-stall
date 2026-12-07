@@ -32,7 +32,7 @@ const assert = require("node:assert/strict");
     // 在熟面离锅后慢慢移动三秒，不应继续被炉火Overcooked。
     await page.mouse.move(...point([450, 400]));
     await page.clock.fastForward(3000);
-    await release([520, 455]);
+    await release([634, 470]);
     assert.match(await page.locator("#message").innerText(), /Noodles lifted/);
     // Fried egg也遵守离火规则。
     await pick([850, 355]);
