@@ -532,3 +532,65 @@ li {
     font-size: 9px;
   }
 }
+/* 竖屏也保留完整操作台，避免拿着面却拖不到画面外的锅。 */
+@media (max-width: 700px) {
+  .scene-wrap {
+    min-width: 0;
+  }
+  .message-bar {
+    min-width: 0;
+    font-size: 10px;
+    gap: 6px;
+    padding: 9px;
+  }
+  .game-shell {
+    overflow: hidden;
+  }
+  .scene-top {
+    height: 36px;
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .scene-top button {
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+  .order {
+    left: 5%;
+    top: 7%;
+    width: 28%;
+    padding: 5px;
+    border-width: 2px;
+    box-shadow: 2px 2px #322c36;
+  }
+  .order > span {
+    font-size: 8px;
+    padding-bottom: 3px;
+  }
+  .order strong {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+  .order p {
+    font-size: 8px;
+    margin-top: 2px;
+  }
+  .patience {
+    margin-top: 4px;
+    height: 2px;
+  }
+  .speech {
+    left: 58%;
+    top: 12%;
+    max-width: 31%;
+    padding: 5px;
+    font-size: 8px;
+    line-height: 1.4;
+  }
+  #pauseOverlay {
+    font-size: 20px;
+  }
+  #pauseOverlay small {
+    font-size: 10px;
+  }
+}
