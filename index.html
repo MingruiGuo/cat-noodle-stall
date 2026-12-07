@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171d2b"><title>喵巷面摊 · 今夜也有热汤</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="./"><span class="brand-cat">猫</span><div>喵巷面摊<small>MOONLIT NOODLES</small></div></a><div class="night"><i></i> 小巷营业中 <span>·</span> 今夜也有热汤</div><button id="settingsButton" class="quiet">☷ 设置</button></header>
+<main>
+<div class="topline"><div><span class="eyebrow">一碗面，一点人间烟火</span><h1>夜深了，开摊吧。</h1></div><div class="stats"><div><small>今晚收入</small><strong><span class="gold">●</span> <span id="coins">0</span><em>金币</em></strong></div><div><small>暖胃时刻</small><strong><span id="served">0</span><em>碗</em></strong></div></div></div>
+<section class="game-shell" aria-label="第一人称猫咪面馆游戏">
+<div class="scene-top"><span>☾ 第 <b id="nightNumber">1</b> 夜 · 月亮巷</span><button id="pauseButton">Ⅱ 暂停</button><span id="modeLabel">悠闲营业 · 不用着急</span></div>
+<div class="scene-wrap"><canvas id="scene" width="960" height="600" aria-label="拖动左侧面条到汤锅，煮10到15秒后拖到碗里；鸡蛋先煎熟。"></canvas><div id="order" class="order"><span id="customerName">阿橘的晚饭</span><strong id="orderTitle"></strong><p id="orderExtras"></p><div class="patience"><i id="patienceBar"></i></div></div><div id="speech" class="speech"></div><div id="pauseOverlay" hidden>炉火歇一歇<small>时间已暂停 · 再按一次继续</small></div></div>
+<div class="message-bar"><span class="tiny-paw">✦</span><span id="message" role="status">欢迎来当小猫主厨。把左边的面拖进汤锅，第一碗热汤就开始了。</span><button id="helpButton">玩法 ?</button></div>
+</section>
+<div class="below"><div class="recipe"><span class="step">01</span><div><b>下锅煮面</b><small>拖入汤锅 · 10–15 秒捞起</small></div><span class="step">02</span><div><b>添一点喜欢</b><small>煎蛋、青菜、葱花与牛肉</small></div><span class="step">03</span><div><b>热乎乎地递上</b><small>把做好的面拖给小猫</small></div></div><button id="shopButton" class="shop">✧ 小摊杂货铺</button></div>
+<footer><span>慢一点也没关系，月亮会陪你收摊。</span><span>拖动操作 / 触屏可玩 / 自动存档</span></footer>
+</main>
+<dialog id="settings"><form method="dialog"><div class="dialog-head"><span class="eyebrow">小摊的日常</span><button class="close" aria-label="关闭设置">×</button></div><h2>按你的节奏营业</h2><label>营业难度<select id="difficulty"><option value="relaxed">悠闲 · 顾客一直等你</option><option value="normal">日常 · 每单 90 秒</option><option value="busy">热闹 · 每单 50 秒</option></select></label><p class="hint">难度会在下一位顾客到来时生效。所有难度下，面煮 10–15 秒可吃，超过 15 秒煮坏。</p><label class="toggle">小巷声音<input id="sound" type="checkbox"></label><label class="toggle">蒸汽与环境动画<input id="animation" type="checkbox" checked></label><label>音量<input id="volume" type="range" min="0" max="100" value="35"></label><button class="primary">保存，回到小摊</button></form></dialog>
+<dialog id="help"><form method="dialog"><div class="dialog-head"><span class="eyebrow">猫咪主厨的便签</span><button class="close" aria-label="关闭玩法">×</button></div><h2>一碗好面，刚刚好。</h2><ol><li>看猫咪的订单，把左侧对应面条拖进汤锅。</li><li>煮满 <b>10 秒</b>，在 <b>15 秒以内</b>拖到中间的碗里。时间看锅边刻度；煮坏的面拖到右下角回收桶。</li><li>生鸡蛋拖到右边煎锅，煎 <b>5–9 秒</b>后拖到面碗。超过 9 秒会焦。</li><li>按订单把葱花、青菜或牛肉拖进面碗。</li><li>把面碗拖给对面的猫咪，赚到金币。做错的碗可拖到回收桶。</li></ol><p class="hint">打开设置、玩法、杂货铺或切换到别的标签页都会暂停火候。金币和设置自动保存在当前浏览器。</p><button class="primary">知道啦，开火！</button></form></dialog>
+<dialog id="shop"><form method="dialog"><div class="dialog-head"><span class="eyebrow">给小摊添点温柔</span><button class="close" aria-label="关闭杂货铺">×</button></div><h2>小摊杂货铺</h2><p>金币换来的小物件，会留在你的小摊。</p><button type="button" class="buy" data-item="plant"><span>盆栽薄荷<small>给窗边添一点绿</small></span><b>60 金币</b></button><button type="button" class="buy" data-item="bell"><span>月亮风铃<small>风吹过时轻轻晃动</small></span><b>100 金币</b></button><p id="shopMessage" role="status" class="hint"></p></form></dialog>
+<script type="module" src="game.js"></script>
+</body></html>
