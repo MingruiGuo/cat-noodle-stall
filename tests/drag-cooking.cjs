@@ -29,19 +29,19 @@ const assert = require("node:assert/strict");
     await release([318, 380]);
     await page.clock.fastForward(14000);
     await pick([318, 380]);
-    // 在熟面离锅后慢慢移动三秒，不应继续被炉火煮坏。
+    // 在熟面离锅后慢慢移动三秒，不应继续被炉火Overcooked。
     await page.mouse.move(...point([450, 400]));
     await page.clock.fastForward(3000);
     await release([520, 455]);
-    assert.match(await page.locator("#message").innerText(), /捞面/);
-    // 煎蛋也遵守离火规则。
+    assert.match(await page.locator("#message").innerText(), /Noodles lifted/);
+    // Fried egg也遵守离火规则。
     await pick([850, 355]);
     await release([705, 400]);
     await page.clock.fastForward(8000);
     await pick([705, 400]);
     await page.clock.fastForward(3000);
     await release([520, 455]);
-    assert.match(await page.locator("#message").innerText(), /加好煎蛋/);
+    assert.match(await page.locator("#message").innerText(), /Added Fried egg/);
     await pick([520, 455]);
     await release([710, 545]);
 
@@ -52,11 +52,14 @@ const assert = require("node:assert/strict");
     await pick([318, 380]);
     await page.clock.fastForward(3000);
     await release([210, 550]);
-    assert.match(await page.locator("#message").innerText(), /放回原处/);
+    assert.match(
+      await page.locator("#message").innerText(),
+      /back where it was/,
+    );
     await page.clock.fastForward(2000);
     await pick([318, 380]);
     await release([520, 455]);
-    assert.match(await page.locator("#message").innerText(), /煮坏/);
+    assert.match(await page.locator("#message").innerText(), /Overcooked/);
     await pick([318, 380]);
     await release([710, 545]);
 
@@ -66,11 +69,11 @@ const assert = require("node:assert/strict");
     await pick([318, 380]);
     await page.clock.fastForward(12000);
     await release([520, 455]);
-    assert.match(await page.locator("#message").innerText(), /还硬/);
+    assert.match(await page.locator("#message").innerText(), /Still raw/);
     await page.clock.fastForward(11000);
     await pick([318, 380]);
     await release([520, 455]);
-    assert.match(await page.locator("#message").innerText(), /捞面/);
+    assert.match(await page.locator("#message").innerText(), /Noodles lifted/);
     console.log(
       "PASS: slow noodle and egg drags, missed-drop reheating, burnt rejection, raw food stays raw while held.",
     );

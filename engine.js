@@ -1,6 +1,11 @@
 // 火候只看游戏内经过的时间，弹窗和后台标签页不会偷偷把面煮坏。
-export const NOODLES = ["阳春面", "米线", "细面", "宽面"];
-export const TOPPINGS = ["葱花", "青菜", "牛肉", "煎蛋"];
+export const NOODLES = [
+  "Yangchun",
+  "Rice noodles",
+  "Thin noodles",
+  "Wide noodles",
+];
+export const TOPPINGS = ["Scallions", "Greens", "Beef", "Fried egg"];
 export function doneness(seconds, kind = "noodle") {
   const [ready, burnt] = kind === "egg" ? [5, 9] : [10, 15];
   return seconds > burnt ? "burnt" : seconds >= ready ? "ready" : "raw";
@@ -15,42 +20,42 @@ export function matchesOrder(bowl, order) {
 export function makeOrder(index, difficulty) {
   const recipes = [
     {
-      noodle: "阳春面",
-      toppings: ["葱花"],
-      name: "阿橘",
+      noodle: "Yangchun",
+      toppings: ["Scallions"],
+      name: "Ginger",
       color: "#cb905b",
-      intro: "今晚有点凉，想吃碗葱香的阳春面。",
-      thanks: "呼噜……这一口，暖到尾巴尖了。",
+      intro: "A chilly night calls for Yangchun noodles with scallions.",
+      thanks: "Purr... warm all the way to the tip of my tail.",
     },
     {
-      noodle: "米线",
-      toppings: ["青菜", "煎蛋"],
-      name: "小雪",
+      noodle: "Rice noodles",
+      toppings: ["Greens", "Fried egg"],
+      name: "Snowy",
       color: "#e9dac5",
-      intro: "老板，想要一颗圆圆的煎蛋，像月亮那样。",
-      thanks: "把月亮吃掉啦！明天还来找你。",
+      intro: "One sunny egg, please. Round as the moon!",
+      thanks: "I ate the moon! See you tomorrow.",
     },
     {
-      noodle: "宽面",
-      toppings: ["牛肉", "葱花"],
-      name: "煤球",
+      noodle: "Wide noodles",
+      toppings: ["Beef", "Scallions"],
+      name: "Soot",
       color: "#666474",
-      intro: "刚下夜班。来碗宽面，多一点幸福感。",
-      thanks: "今天的辛苦，都被这碗面接住了。",
+      intro: "Just finished my shift. Wide noodles would make my night.",
+      thanks: "A long day feels a little lighter now. Thank you.",
     },
     {
-      noodle: "细面",
-      toppings: ["青菜"],
-      name: "豆豆",
+      noodle: "Thin noodles",
+      toppings: ["Greens"],
+      name: "Bean",
       color: "#b8a390",
-      intro: "在巷子里散步，闻着香味就过来了。",
-      thanks: "你煮面，我听风。这样的晚上真好。",
+      intro: "I followed that lovely smell down the alley.",
+      thanks: "Hot noodles, a soft breeze. My kind of evening.",
     },
   ];
   const base = recipes[index % recipes.length];
   const toppings = [...base.toppings];
-  if (difficulty === "busy" && !toppings.includes("煎蛋"))
-    toppings.push("煎蛋");
+  if (difficulty === "busy" && !toppings.includes("Fried egg"))
+    toppings.push("Fried egg");
   return {
     ...base,
     toppings,

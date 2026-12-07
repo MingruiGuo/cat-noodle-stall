@@ -4,7 +4,7 @@ export const zones = [
   {
     id: "noodle0",
     kind: "noodle",
-    label: "阳春面",
+    label: "Yangchun",
     x: 38,
     y: 329,
     w: 150,
@@ -13,7 +13,7 @@ export const zones = [
   {
     id: "noodle1",
     kind: "noodle",
-    label: "米线",
+    label: "Rice noodles",
     x: 38,
     y: 387,
     w: 150,
@@ -22,7 +22,7 @@ export const zones = [
   {
     id: "noodle2",
     kind: "noodle",
-    label: "细面",
+    label: "Thin noodles",
     x: 38,
     y: 445,
     w: 150,
@@ -31,7 +31,7 @@ export const zones = [
   {
     id: "noodle3",
     kind: "noodle",
-    label: "宽面",
+    label: "Wide noodles",
     x: 38,
     y: 503,
     w: 150,
@@ -43,7 +43,7 @@ export const zones = [
   {
     id: "egg",
     kind: "topping",
-    label: "生鸡蛋",
+    label: "Raw egg",
     x: 798,
     y: 330,
     w: 122,
@@ -52,7 +52,7 @@ export const zones = [
   {
     id: "scallion",
     kind: "topping",
-    label: "葱花",
+    label: "Scallions",
     x: 798,
     y: 393,
     w: 122,
@@ -61,13 +61,13 @@ export const zones = [
   {
     id: "greens",
     kind: "topping",
-    label: "青菜",
+    label: "Greens",
     x: 798,
     y: 450,
     w: 122,
     h: 48,
   },
-  { id: "beef", kind: "topping", label: "牛肉", x: 798, y: 507, w: 122, h: 48 },
+  { id: "beef", kind: "topping", label: "Beef", x: 798, y: 507, w: 122, h: 48 },
   { id: "trash", x: 674, y: 515, w: 77, h: 65 },
   { id: "customer", x: 350, y: 133, w: 236, h: 176 },
 ];
@@ -136,7 +136,7 @@ function lamp(x, y, t) {
   rect(x - 19, y + 46, 38, 5, "#8e6545");
   line(x, y + 51, x, y + 65, "#c39a60");
   rect(x - 3, y + 63, 6, 12, "#c27a4b");
-  text("面", x, y + 29, 21, "#8e493b", "center");
+  text("N", x, y + 29, 21, "#8e493b", "center");
 }
 function cat(x, y, color, t) {
   const bob = Math.round(Math.sin(t * 1.6) * 2);
@@ -313,10 +313,10 @@ function plate(x, y, filled, toppings = []) {
   oval(x, y - 2, 56, 15, filled ? "#c59252" : "#bac4ae");
   if (filled) {
     noodle(x - 5, y - 11, false);
-    if (toppings.includes("青菜")) greens(x - 35, y);
-    if (toppings.includes("牛肉")) beef(x + 25, y + 1);
-    if (toppings.includes("煎蛋")) egg(x + 14, y - 4);
-    if (toppings.includes("葱花")) scallion(x - 8, y - 8);
+    if (toppings.includes("Greens")) greens(x - 35, y);
+    if (toppings.includes("Beef")) beef(x + 25, y + 1);
+    if (toppings.includes("Fried egg")) egg(x + 14, y - 4);
+    if (toppings.includes("Scallions")) scallion(x - 8, y - 8);
   }
   line(x - 47, y + 22, x - 33, y + 31, "#66847f", 3);
   line(x + 33, y + 31, x + 47, y + 22, "#66847f", 3);
@@ -338,7 +338,7 @@ function timer(x, y, seconds, kind) {
   );
   rect(x + 5, y + 20, Math.min(seconds / max, 1) * 140, 3, color);
   text(
-    `${seconds.toFixed(1)}s  ${state === "burnt" ? "煮坏了" : state === "ready" ? "快捞起来" : "还在等火候"}`,
+    `${seconds.toFixed(1)}s  ${state === "burnt" ? "Overcooked" : state === "ready" ? "Lift now!" : "Cooking..."}`,
     x + 75,
     y + 14,
     11,
@@ -437,7 +437,7 @@ export function drawScene(ctx, s) {
   rect(335, 39, 284, 61, "#392f30");
   rect(342, 45, 270, 47, "#a67a4d");
   rect(348, 49, 258, 39, "#473a32");
-  text("喵 巷 面 摊", 480, 76, 24, "#f1d49f", "center");
+  text("MOONLIT NOODLES", 480, 76, 21, "#f1d49f", "center");
   rect(385, 94, 190, 4, "#c19659");
   lamp(75, 59, t);
   lamp(880, 58, t);
@@ -512,7 +512,7 @@ export function drawScene(ctx, s) {
     for (let j = 0; j < 4; j++)
       rect(z.x + 6 + j * 20, z.y + 5, 1, z.h - 10, "#a48a5f");
     noodle(z.x + 43, z.y + 10, i === 3, i === 1 ? "#e9e2c0" : "#e4c893");
-    text(z.label, z.x + 114, z.y + 29, 12, "#47382d", "center");
+    text(z.label, z.x + 114, z.y + 29, 9, "#47382d", "center");
   }
   // 汤锅：火焰、汤泡和蒸汽分别随时间变化。
   rect(227, 365, 184, 132, "#524f4c");
@@ -550,12 +550,12 @@ export function drawScene(ctx, s) {
     rect(xx, yy, 3 + Math.sin(t * 4 + i) * 2, 3, "#d9d2a8");
   }
   if (k.pot) {
-    noodle(318, 361, k.pot.noodle === "宽面");
+    noodle(318, 361, k.pot.noodle === "Wide noodles");
     steam(318, 356, t, 6);
     timer(243, 493, k.pot.seconds, "noodle");
   } else {
     steam(318, 354, t, 3);
-    text("汤锅 · 拖入面条", 318, 515, 12, "#f2d8ad", "center");
+    text("Pot · Add noodles", 318, 515, 12, "#f2d8ad", "center");
   }
   // 备餐区铺一块棉布，空碗始终在中间等着。
   rect(431, 390, 181, 156, "#5d6c68");
@@ -566,7 +566,7 @@ export function drawScene(ctx, s) {
   }
   plate(522, 454, !!k.bowl.noodle, k.bowl.toppings);
   if (k.bowl.noodle) steam(520, 430, t, 4);
-  text(k.bowl.noodle || "等一碗好面", 522, 528, 11, "#f6e5bf", "center");
+  text(k.bowl.noodle || "Your noodle bowl", 522, 528, 11, "#f6e5bf", "center");
   line(591, 404, 608, 484, "#583f30", 4);
   line(597, 403, 614, 483, "#d9b67c", 3);
   // 右侧煎锅与配菜盒。
@@ -591,7 +591,7 @@ export function drawScene(ctx, s) {
     egg(704, 394, doneness(k.pan.seconds, "egg") === "burnt");
     steam(705, 379, t, 3);
     timer(632, 482, k.pan.seconds, "egg");
-  } else text("煎锅 · 5–9 秒", 705, 487, 11, "#f1d5a7", "center");
+  } else text("Pan · 5–9 seconds", 705, 487, 11, "#f1d5a7", "center");
   for (const z of zones.filter((z) => z.kind === "topping")) {
     rect(z.x - 3, z.y - 3, z.w + 6, z.h + 6, "#533d32");
     rect(z.x, z.y, z.w, z.h, "#bbb69a");
@@ -603,13 +603,13 @@ export function drawScene(ctx, s) {
     if (z.id === "scallion") scallion(z.x + 36, z.y + 25);
     if (z.id === "greens") greens(z.x + 36, z.y + 25);
     if (z.id === "beef") beef(z.x + 36, z.y + 25);
-    text(z.label, z.x + 96, z.y + 29, 11, "#4a4637", "center");
+    text(z.label, z.x + 96, z.y + 29, 9, "#4a4637", "center");
   }
   rect(685, 530, 53, 42, "#57635e");
   rect(680, 525, 63, 10, "#8c9480");
   rect(690, 537, 3, 28, "#768474");
   rect(731, 537, 3, 28, "#394a49");
-  text("回收", 710, 555, 10, "#e1d9b9", "center");
+  text("Scraps", 710, 555, 10, "#e1d9b9", "center");
   // 靠近自己的一侧露出围裙和两只爪爪，抓取时右爪跟随食材。
   poly(
     [
@@ -644,18 +644,19 @@ export function drawScene(ctx, s) {
       c.strokeRect(target.x, target.y, target.w, target.h);
     }
     paw(drag.x + 12, drag.y + 35, 1, true);
-    if (drag.item === "面碗") plate(drag.x, drag.y - 5, true, k.bowl.toppings);
-    else if (drag.item === "煎蛋") egg(drag.x, drag.y);
-    else if (drag.item === "生鸡蛋") oval(drag.x, drag.y, 13, 18, "#efd9ae");
-    else if (drag.item === "葱花") scallion(drag.x, drag.y);
-    else if (drag.item === "青菜") greens(drag.x, drag.y);
-    else if (drag.item === "牛肉") beef(drag.x, drag.y);
-    else noodle(drag.x, drag.y - 10, drag.item === "宽面");
+    if (drag.item === "Noodle bowl")
+      plate(drag.x, drag.y - 5, true, k.bowl.toppings);
+    else if (drag.item === "Fried egg") egg(drag.x, drag.y);
+    else if (drag.item === "Raw egg") oval(drag.x, drag.y, 13, 18, "#efd9ae");
+    else if (drag.item === "Scallions") scallion(drag.x, drag.y);
+    else if (drag.item === "Greens") greens(drag.x, drag.y);
+    else if (drag.item === "Beef") beef(drag.x, drag.y);
+    else noodle(drag.x, drag.y - 10, drag.item === "Wide noodles");
   }
   if (s.flash > 0) {
     c.globalAlpha = Math.min(1, s.flash);
     text(
-      "✦ 热汤送达 + 金币",
+      "✦ Served! + coins",
       480,
       126 - (2 - s.flash) * 15,
       18,

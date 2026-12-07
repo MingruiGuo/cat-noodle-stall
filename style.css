@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap");
 :root {
-  color-scheme: dark;
-  --bg: #141b27;
-  --cream: #f5e6c9;
-  --muted: #969b9e;
-  --gold: #eac183;
-  --line: #343a42;
+  color-scheme: light;
+  --bg: #eaf4fc;
+  --cream: #244861;
+  --muted: #637f93;
+  --gold: #397eaf;
+  --line: #c5dce9;
 }
 * {
   box-sizing: border-box;
@@ -25,8 +25,8 @@ input {
 button {
   cursor: pointer;
   color: inherit;
-  border: 1px solid #56504a;
-  background: #2c3038;
+  border: 1px solid #a8cce2;
+  background: #e0eff9;
   padding: 10px 17px;
   border-radius: 5px;
   transition:
@@ -34,7 +34,7 @@ button {
     transform 0.15s;
 }
 button:hover {
-  background: #45434a;
+  background: #cbe4f5;
 }
 button:active {
   transform: translateY(1px);
@@ -51,7 +51,7 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
-  background: #171e2a;
+  background: #f5faff;
 }
 .brand {
   display: flex;
@@ -61,24 +61,24 @@ header {
   text-decoration: none;
   font-weight: 900;
   font-size: 21px;
-  letter-spacing: 3px;
+  letter-spacing: 1px;
 }
 .brand small {
   display: block;
   font: 9px monospace;
-  letter-spacing: 3px;
-  color: #a99d88;
+  letter-spacing: 1px;
+  color: #617f94;
   margin-top: 5px;
 }
 .brand-cat {
-  border: 2px solid #dcaa70;
-  color: #efc18c;
-  box-shadow: 4px 4px 0 #35313a;
+  border: 2px solid #83b4d3;
+  color: #397ca9;
+  box-shadow: 4px 4px 0 #cee4f2;
   padding: 3px 9px;
   font-size: 22px;
 }
 .night {
-  color: #a6aaa6;
+  color: #617e90;
   font-size: 12px;
   letter-spacing: 2px;
 }
@@ -110,12 +110,12 @@ main {
 }
 .eyebrow {
   font-size: 11px;
-  letter-spacing: 3px;
-  color: #baa78e;
+  letter-spacing: 1px;
+  color: #587c98;
 }
 h1 {
   font-size: 27px;
-  letter-spacing: 3px;
+  letter-spacing: 1px;
   margin: 9px 0 0;
   font-weight: 600;
 }
@@ -129,7 +129,7 @@ h1 {
 }
 .stats small {
   display: block;
-  color: #a4a4a0;
+  color: #607e91;
   font-size: 11px;
   margin-bottom: 7px;
 }
@@ -139,7 +139,7 @@ h1 {
 .stats em {
   font-style: normal;
   font-size: 10px;
-  color: #aca899;
+  color: #607e91;
   margin-left: 10px;
 }
 .gold {
@@ -147,22 +147,22 @@ h1 {
   font-size: 17px;
 }
 .game-shell {
-  border: 1px solid #66513f;
-  box-shadow: 0 18px 65px #080f1d70;
+  border: 1px solid #9fbfd3;
+  box-shadow: 0 18px 65px #779bb52b;
   border-radius: 7px;
   overflow: hidden;
-  background: #272532;
+  background: #dcebf6;
 }
 .scene-top {
   height: 40px;
   padding: 0 20px;
-  background: #242832;
+  background: #d6eaf8;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
   letter-spacing: 1px;
-  color: #c6b69a;
+  color: #345e7b;
 }
 .scene-top button {
   padding: 3px 12px;
@@ -171,7 +171,7 @@ h1 {
   background: transparent;
 }
 .scene-top span:last-child {
-  color: #aabd98;
+  color: #3e7768;
 }
 .scene-wrap {
   position: relative;
@@ -252,12 +252,12 @@ canvas {
   align-items: center;
   gap: 12px;
   padding: 10px 18px;
-  background: #2a2d35;
+  background: #e0eff9;
   font-size: 12px;
-  color: #d6c6ab;
+  color: #345873;
 }
 .tiny-paw {
-  color: #dcad6c;
+  color: #527da0;
   font-size: 20px;
 }
 .message-bar button {
@@ -265,7 +265,7 @@ canvas {
   white-space: nowrap;
   background: transparent;
   border: 0;
-  color: #b8aa94;
+  color: #456c89;
   font-size: 11px;
   padding: 5px;
 }
@@ -284,7 +284,7 @@ canvas {
 }
 .step {
   font: 20px monospace;
-  color: #84725e;
+  color: #7d9fb8;
   margin-left: 15px;
 }
 .step:first-child {
@@ -297,34 +297,34 @@ canvas {
 .recipe small {
   display: block;
   font-size: 10px;
-  color: #92958f;
+  color: #617e94;
   margin-top: 5px;
 }
 .shop {
   font-size: 12px;
-  background: #333136;
-  color: #dabc91;
+  background: #d5eaf9;
+  color: #365e7b;
   white-space: nowrap;
 }
 footer {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: #79818a;
+  color: #5e7b90;
   padding: 20px 0 30px;
   letter-spacing: 1px;
 }
 dialog {
   width: min(440px, 90vw);
-  border: 1px solid #8b7051;
+  border: 1px solid #9abfd7;
   border-radius: 8px;
   padding: 28px;
-  background: #242936;
+  background: #f3f9ff;
   color: var(--cream);
-  box-shadow: 0 24px 120px #000a;
+  box-shadow: 0 24px 120px #365a7c33;
 }
 dialog::backdrop {
-  background: #0b1221b8;
+  background: #416b8c66;
   backdrop-filter: blur(5px);
 }
 .dialog-head {
@@ -352,8 +352,8 @@ select {
   display: block;
   width: 100%;
   margin-top: 10px;
-  background: #171f2b;
-  border: 1px solid #675b4d;
+  background: #ffffff;
+  border: 1px solid #adccdf;
   padding: 12px;
   color: var(--cream);
   border-radius: 4px;
@@ -365,28 +365,28 @@ select {
 }
 input[type="range"] {
   width: 100%;
-  accent-color: #e0b074;
+  accent-color: #5896be;
   margin-top: 10px;
 }
 input[type="checkbox"] {
-  accent-color: #d2ab72;
+  accent-color: #5896be;
   width: 18px;
   height: 18px;
 }
 .hint {
   font-size: 11px;
   line-height: 1.9;
-  color: #b3ac9f;
+  color: #57778f;
 }
 .primary {
   width: 100%;
   margin-top: 14px;
-  color: #392b26;
-  background: #e5ba82;
+  color: #ffffff;
+  background: #397da9;
   font-weight: 700;
 }
 .primary:hover {
-  background: #f2d2a7;
+  background: #2b698f;
 }
 ol {
   padding-left: 20px;
@@ -408,12 +408,12 @@ li {
 .buy small {
   display: block;
   font-size: 10px;
-  color: #a6a296;
+  color: #5b7b92;
   margin-top: 6px;
 }
 .buy b {
   font-size: 12px;
-  color: #efca84;
+  color: #326c94;
 }
 .buy:disabled {
   opacity: 0.55;
@@ -422,7 +422,7 @@ li {
 #pauseOverlay {
   position: absolute;
   inset: 0;
-  background: #131c2cc9;
+  background: #d9edfaed;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -592,5 +592,73 @@ li {
   }
   #pauseOverlay small {
     font-size: 10px;
+  }
+}
+
+/* English labels need a little more room, especially in portrait mode. */
+.brand {
+  letter-spacing: 0.5px;
+}
+h1 {
+  letter-spacing: -0.6px;
+}
+.night {
+  letter-spacing: 0.3px;
+}
+.recipe {
+  gap: 12px;
+}
+.order strong {
+  font-size: 17px;
+}
+.speech {
+  max-width: 29%;
+}
+@media (max-width: 700px) {
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+  .quiet {
+    padding: 8px 10px;
+  }
+  .topline {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  h1 {
+    font-size: 20px;
+    max-width: 230px;
+  }
+  .eyebrow {
+    letter-spacing: 0.5px;
+  }
+  .stats {
+    flex-shrink: 0;
+  }
+  .stats small {
+    font-size: 9px;
+  }
+  .scene-top span:last-child {
+    max-width: 112px;
+    text-align: right;
+  }
+  .order strong {
+    font-size: 11px;
+  }
+  .speech {
+    max-width: 34%;
+    left: 56%;
+    font-size: 8px;
+  }
+  .shop {
+    white-space: normal;
+  }
+  footer {
+    letter-spacing: 0;
   }
 }

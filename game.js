@@ -50,7 +50,7 @@ function save() {
   try {
     localStorage.setItem("moonlit-noodles-v1", JSON.stringify(profile));
   } catch {
-    message("浏览器暂时无法保存；本次营业仍可继续。");
+    message("Saving is unavailable, but you can keep cooking.");
   }
 }
 function message(text) {
@@ -63,13 +63,13 @@ function updateHUD() {
   $("coins").textContent = profile.coins;
   $("served").textContent = profile.served;
   $("nightNumber").textContent = 1 + Math.floor(profile.served / 8);
-  $("customerName").textContent = order.name + "的晚饭";
+  $("customerName").textContent = order.name + "’s order";
   $("orderTitle").textContent = order.noodle;
   $("orderExtras").textContent = "＋ " + order.toppings.join(" · ");
   $("modeLabel").textContent =
     order.limit === Infinity
-      ? "悠闲营业 · 不用着急"
-      : `每单 ${order.limit} 秒 · 慢中有序`;
+      ? "Cozy mode · Take your time"
+      : `${order.limit}s per order · Find your rhythm`;
 }
 // 声音由短振荡器生成，不需要下载音频；只能在玩家主动操作后启动。
 function sound(freq = 500, duration = 0.12, type = "sine") {
@@ -108,7 +108,7 @@ $("pauseButton").onclick = () => {
   paused = !paused;
   drag = null;
   $("pauseOverlay").hidden = !paused;
-  $("pauseButton").textContent = paused ? "▷ 继续" : "Ⅱ 暂停";
+  $("pauseButton").textContent = paused ? "Resume" : "Pause";
 };
 for (const id of ["difficulty", "sound", "animation", "volume"]) {
   const input = $(id);
@@ -129,10 +129,10 @@ function renderShop() {
     const owned = profile.items.includes(button.dataset.item);
     button.disabled = owned;
     button.querySelector("b").textContent = owned
-      ? "已摆上小摊"
-      : (button.dataset.item === "plant" ? "60" : "100") + " 金币";
+      ? "On your stall"
+      : (button.dataset.item === "plant" ? "60" : "100") + " coins";
   }
-  $("shopMessage").textContent = `零钱罐里有 ${profile.coins} 金币。`;
+  $("shopMessage").textContent = `Your coin jar holds ${profile.coins} coins.`;
 }
 for (const button of document.querySelectorAll(".buy"))
   button.onclick = () => {
@@ -140,7 +140,8 @@ for (const button of document.querySelectorAll(".buy"))
       price = item === "plant" ? 60 : 100;
     if (profile.items.includes(item)) return;
     if (profile.coins < price) {
-      $("shopMessage").textContent = "零钱还不够，再给几只小猫煮碗面吧。";
+      $("shopMessage").textContent =
+        "Not quite enough coins. A few more happy cats will help!";
       return;
     }
     profile.coins -= price;
@@ -171,8 +172,8 @@ canvas.addEventListener("pointerdown", (event) => {
   if (z.kind === "noodle") item = z.label;
   else if (z.kind === "topping") item = z.label;
   else if (z.id === "pot" && kitchen.pot) item = kitchen.pot.noodle;
-  else if (z.id === "pan" && kitchen.pan) item = "煎蛋";
-  else if (z.id === "bowl" && kitchen.bowl.noodle) item = "面碗";
+  else if (z.id === "pan" && kitchen.pan) item = "Fried egg";
+  else if (z.id === "bowl" && kitchen.bowl.noodle) item = "Noodle bowl";
   if (!item) return;
   canvas.setPointerCapture(event.pointerId);
   drag = { source: z.id, item, ...p };
@@ -196,7 +197,10 @@ canvas.addEventListener("pointerup", (event) => {
   if (blocked()) return;
   const target = hit(point(event));
   if (target) drop(held, target.id);
-  else message("没有放到容器里，食物已放回原处。对准碗再松开爪爪吧。");
+  else
+    message(
+      "Missed the bowl! Food is back where it was. Aim at the bowl and release.",
+    );
 });
 function drop(held, target) {
   const { source, item } = held;
@@ -207,7 +211,7 @@ function drop(held, target) {
     else if (source === "pan") kitchen.pan = null;
     else if (source === "bowl") kitchen.bowl = { noodle: null, toppings: [] };
     else return;
-    message("清理好了。没关系，下一份会刚刚好。");
+    message("All cleared. No worries, the next bowl will be just right.");
     sound(180);
     return;
   }
@@ -216,63 +220,74 @@ function drop(held, target) {
     source.startsWith("noodle") &&
     target === "pot"
   ) {
-    if (kitchen.pot) return message("锅里已经有面了，先捞出这一份吧。");
+    if (kitchen.pot)
+      return message("The pot is busy. Lift out these noodles first.");
     kitchen.pot = { noodle: item, seconds: 0 };
-    message(`${item}下锅了。10 秒后可以捞，别超过 15 秒哦。`);
+    message(`${item} in the pot! Lift out at 10–15 seconds.`);
     sound(440);
     return;
   }
-  if (item === "生鸡蛋" && target === "pan") {
-    if (kitchen.pan) return message("煎锅里还有一颗蛋呢。");
+  if (item === "Raw egg" && target === "pan") {
+    if (kitchen.pan) return message("There is already an egg in the pan.");
     kitchen.pan = { seconds: 0 };
-    message("滋啦——煎 5 到 9 秒，就有一颗漂亮的太阳蛋。");
+    message("Sizzle... fry for 5–9 seconds for a sunny egg.");
     sound(140, 0.3, "sawtooth");
     return;
   }
   if (source === "pot" && target === "bowl") {
     const status = doneness(kitchen.pot.seconds);
-    if (status === "raw") return message("面心还硬，再煮一会儿；10 秒才熟。");
+    if (status === "raw")
+      return message(
+        "Still raw. Let the noodles cook for at least 10 seconds.",
+      );
     if (status === "burnt")
-      return message("这份面已经煮坏啦，拖到右下角回收桶重新来吧。");
+      return message(
+        "Overcooked! Drag these noodles to the scrap bin and try again.",
+      );
     if (kitchen.bowl.noodle)
-      return message("碗里已经有面了，先把这一碗做好吧。");
+      return message(
+        "There are noodles in this bowl already. Finish this one first.",
+      );
     kitchen.bowl.noodle = kitchen.pot.noodle;
     kitchen.pot = null;
-    message("捞面！汤热面香，按订单加上配菜吧。");
+    message("Noodles lifted! Add the toppings on the order ticket.");
     sound(620);
     return;
   }
-  if (target === "bowl" && (TOPPINGS.includes(item) || item === "生鸡蛋")) {
+  if (target === "bowl" && (TOPPINGS.includes(item) || item === "Raw egg")) {
     if (!kitchen.bowl.noodle)
-      return message("先把煮好的面捞进碗里，再放配菜。");
-    if (item === "生鸡蛋") return message("鸡蛋要先拖到右边煎锅里煎熟哦。");
+      return message("Put cooked noodles in the bowl before adding toppings.");
+    if (item === "Raw egg")
+      return message("Fry the egg in the pan on the right first.");
     if (source === "pan") {
       const status = doneness(kitchen.pan.seconds, "egg");
       if (status !== "ready")
         return message(
           status === "raw"
-            ? "蛋白还没有凝固，再等到 5 秒。"
-            : "鸡蛋焦了，拖进回收桶再煎一个吧。",
+            ? "The egg is still raw. Fry it for at least 5 seconds."
+            : "The egg is burnt. Drop it in the scrap bin and fry another.",
         );
     }
     if (kitchen.bowl.toppings.includes(item))
-      return message("这份配菜已经放过了。");
+      return message("That topping is already in the bowl.");
     kitchen.bowl.toppings.push(item);
     if (source === "pan") kitchen.pan = null;
-    message(`加好${item}了。做好后，把整碗面拖给猫咪。`);
+    message(`Added ${item}. When ready, drag the bowl to your guest.`);
     sound(700);
     return;
   }
   if (source === "bowl" && target === "customer") {
     if (!matchesOrder(kitchen.bowl, order)) {
       speech(
-        "咦，我想要的是" +
+        "Oh, I ordered " +
           order.noodle +
-          "，加" +
-          order.toppings.join("、") +
+          " with " +
+          order.toppings.join(", ") +
           "。",
       );
-      message("订单还没对上；少了可以补，多了或面型不对可回收重做。");
+      message(
+        "Not quite the order. Add missing toppings, or scrap the bowl to start over.",
+      );
       return;
     }
     const tip = order.limit === Infinity || elapsed < order.limit * 0.6 ? 5 : 0;
@@ -284,12 +299,16 @@ function drop(held, target) {
     flash = 2;
     kitchen.bowl = { noodle: null, toppings: [] };
     speech(order.thanks);
-    message(`热汤送达！收到 ${reward} 金币${tip ? "（含 5 金币小费）" : ""}。`);
+    message(
+      `Dinner served! +${reward} coins${tip ? " (includes a 5-coin tip)" : ""}.`,
+    );
     transition = 4;
     sound(880, 0.25);
     return;
   }
-  message("面条进汤锅，生蛋进煎锅，熟食和配菜放进面碗。");
+  message(
+    "Noodles go in the pot, raw eggs in the pan, cooked food and toppings in the bowl.",
+  );
 }
 function nextCustomer() {
   transition = 0;
@@ -315,8 +334,8 @@ function frame(now) {
         // 取消拖动或放回原处后，drag 清空，原来的火候继续累计。
         if (kitchen[key] && drag?.source !== key) kitchen[key].seconds += dt;
       if (elapsed > order.limit) {
-        speech("今晚要赶末班车啦，下次再来吃。");
-        message("客人先走了。别灰心，下一碗重新开始。");
+        speech("My last bus is coming. I will visit another night!");
+        message("Your guest had to leave. A fresh bowl, a fresh start.");
         transition = 4;
       }
       if (
