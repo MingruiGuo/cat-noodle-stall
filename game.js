@@ -196,6 +196,7 @@ canvas.addEventListener("pointerup", (event) => {
   if (blocked()) return;
   const target = hit(point(event));
   if (target) drop(held, target.id);
+  else message("没有放到容器里，食物已放回原处。对准碗再松开爪爪吧。");
 });
 function drop(held, target) {
   const { source, item } = held;
@@ -310,7 +311,9 @@ function frame(now) {
     } else {
       elapsed += dt;
       for (const key of ["pot", "pan"])
-        if (kitchen[key]) kitchen[key].seconds += dt;
+        // 爪爪拿起的食物已经离火，不能在拖到碗的途中继续煮坏。
+        // 取消拖动或放回原处后，drag 清空，原来的火候继续累计。
+        if (kitchen[key] && drag?.source !== key) kitchen[key].seconds += dt;
       if (elapsed > order.limit) {
         speech("今晚要赶末班车啦，下次再来吃。");
         message("客人先走了。别灰心，下一碗重新开始。");
